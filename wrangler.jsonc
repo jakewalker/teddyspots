@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "teddyspots",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-08-01",
+  // teddyspots.com's zone is already on Cloudflare; wrangler provisions the
+  // DNS record + cert for both hostnames automatically on deploy.
+  "routes": [
+    { "pattern": "teddyspots.com", "custom_domain": true },
+    { "pattern": "www.teddyspots.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "teddyspots",
+      "database_id": "8a30a349-3678-4c8b-a19f-77a998e90f05",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "teddyspots-photos"
+    }
+  ],
+  "vars": {
+    // Cloudflare Access application guarding /admin. Both must be set for the
+    // admin routes to work on a deployed hostname — see README.
+    "ACCESS_TEAM_DOMAIN": "tight-hall-2e58.cloudflareaccess.com",
+    "ACCESS_AUD": "121a87d3d6c449679cb838c29d44ab64e7869091b9dad26b2f25732da6b2057b"
+  }
+}
